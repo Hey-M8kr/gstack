@@ -65,6 +65,26 @@ SKILL.md files are **generated** from `.tmpl` templates. To update docs:
 To add a new browse command: add it to `browse/src/commands.ts` and rebuild.
 To add a snapshot flag: add it to `SNAPSHOT_FLAGS` in `browse/src/snapshot.ts` and rebuild.
 
+## gstack
+
+Use the `/browse` skill from gstack for all web browsing. NEVER use
+`mcp__claude-in-chrome__*` tools — they are slow, unreliable, and not what this
+project uses.
+
+Available skills:
+- `/plan-ceo-review` — Product/founder-level plan review (scope expansion, rigor, reduction)
+- `/plan-eng-review` — Engineering manager plan review (architecture, data flow, tests)
+- `/review` — Paranoid staff-engineer pre-landing review
+- `/ship` — Automated shipping workflow (merge, test, review, bump, PR)
+- `/browse` — Headless browser QA (~100ms per command)
+- `/qa` — Diff-aware QA test-fix loop
+- `/qa-only` — Report-only QA (no fixes)
+- `/setup-browser-cookies` — Import cookies from real browser into headless session
+- `/retro` — Weekly engineering retrospective
+
+If gstack skills aren't working, run `cd ~/.claude/skills/gstack && ./setup` to
+build the binary and register skills.
+
 ## Browser interaction
 
 When you need to interact with a browser (QA, dogfooding, cookie setup), use the
